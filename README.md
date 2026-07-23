@@ -4,22 +4,24 @@
 
 The Decision Intelligence Platform is an explainable analytics and machine learning system designed to transform user behavior data into actionable product decisions.
 
-The project demonstrates how product teams can combine statistical analysis, predictive modeling, and business rules to support decision-making.
+The project demonstrates how product teams can combine statistical analysis, predictive modeling, and business rules to create transparent decision systems.
 
-The goal is not to build a black-box prediction model, but to design a transparent decision system where predictions can be translated into measurable product actions.
+The objective is not to build a black-box prediction model, but to design a system where predictions can be translated into prioritized product actions.
 
 ---
 
 # Problem
 
-Product teams often have large amounts of behavioral data but lack systems that translate this data into decisions.
+Product teams often have access to large amounts of behavioral data but lack systems that translate this information into decisions.
 
-Examples:
+Key questions:
 
 - Which users are likely to disengage?
-- Which users require intervention?
-- Which product actions should be prioritized?
-- How should teams balance business impact and user outcomes?
+- Which behavioral signals are associated with retention?
+- Which users should receive intervention?
+- How should limited product resources be prioritized?
+
+This project explores how an AI-assisted decision system can help answer these questions.
 
 ---
 
@@ -30,33 +32,40 @@ Build a decision intelligence system that:
 1. Analyzes user behavior patterns.
 2. Identifies factors associated with retention.
 3. Predicts retention probability.
-4. Converts predictions into prioritized product actions.
+4. Converts predictions into explainable product recommendations.
 
 ---
 
 # System Architecture
 
+![Decision Intelligence Architecture](images/architecture.png)
 
-User Data
-|
-v
+The system follows a decision pipeline:
+
+```
+User Behavioral Data
+        |
+        v
 Feature Analysis
-|
-v
+        |
+        v
 Statistical Evaluation
-|
-v
+        |
+        v
 Retention Prediction Model
-|
-v
-Probability Score
-|
-v
+        |
+        v
+Probability Scoring
+        |
+        v
 Business Policy Engine
-|
-v
-Recommended Action
-
+        |
+        v
+Recommended Product Action
+        |
+        v
+Experiment Feedback Loop
+```
 
 ---
 
@@ -64,91 +73,174 @@ Recommended Action
 
 ## Exploratory Analysis
 
-The project begins with descriptive analysis to understand:
+The project begins by analyzing user behavior patterns including:
 
-- user behavior patterns
-- engagement differences
-- retention distribution
+- engagement
+- sessions
+- revenue
+- retention outcomes
 
-## Statistical Testing
+The goal is to understand which behaviors are associated with successful product outcomes.
 
-Hypothesis testing is used to evaluate whether behavioral differences between retained and non-retained users are statistically meaningful.
+---
 
-Methods:
+## Statistical Analysis
 
-- t-test
-- p-values
+Statistical methods are used to determine whether observed differences are meaningful.
+
+Methods include:
+
+- descriptive statistics
+- correlation analysis
+- hypothesis testing
 - effect size analysis
+
+Example product question:
+
+> Are retained users meaningfully more engaged than non-retained users?
+
+---
 
 ## Predictive Modeling
 
-A logistic regression model predicts retention probability.
+A logistic regression model is used to predict retention probability.
+
+Model inputs:
+
+- sessions
+- engagement score
+- revenue
 
 Why logistic regression?
 
 - interpretable
 - explainable
 - appropriate for binary outcomes
-- easier to communicate to stakeholders
+- easy to communicate to product stakeholders
+
+The goal is not only prediction accuracy, but understanding how model outputs support decisions.
 
 ---
 
-# Decision Layer
+# Decision Intelligence Layer
 
-The model output is not treated as the final product decision.
+Machine learning predictions are not treated as final decisions.
 
-Instead:
+The system separates:
 
-Prediction
-↓
+```
+Prediction:
+"What is likely to happen?"
+
+Decision:
+"What should we do?"
+```
+
+The decision layer converts model outputs into product actions.
+
+Example:
+
+```
+Retention Probability
+        |
+        v
 Risk Classification
-↓
-Business Prioritization
-↓
+        |
+        v
+Business Priority
+        |
+        v
 Recommended Intervention
+```
 
-Example:
+Example actions:
 
-High risk + high revenue user:
-
-→ prioritize retention intervention
-
-Low risk user:
-
-→ continue normal experience
+- retention campaign
+- onboarding improvement
+- engagement recommendation
+- no intervention
 
 ---
 
-# Product Thinking
+# Product Thinking Principles
 
-Key principles:
+## Explainability Over Complexity
 
-- Explainability over complexity
-- Models support decisions, not replace judgment
-- Business context matters
-- Metrics should connect to actions
+The system prioritizes transparent decision-making over unnecessary model complexity.
+
+## Models Support Decisions
+
+Predictions provide information, but business policies determine action.
+
+## Business Context Matters
+
+Risk should be evaluated alongside user value and business impact.
+
+## Experimentation Is Required
+
+Recommendations should be validated through controlled experiments before scaling.
 
 ---
 
-# Experimentation
+# Experiment Design
 
-Future experiments would evaluate whether recommended interventions improve retention.
+The next step after prediction is measuring whether interventions improve outcomes.
 
-Example:
+## Hypothesis
+
+Users receiving targeted interventions will have higher 30-day retention compared with users receiving the standard experience.
+
+## Experiment Structure
 
 Control:
-Existing user experience
+
+- Existing product experience
 
 Treatment:
-AI-assisted retention intervention
 
-Primary metric:
-30-day retention
+- Personalized retention intervention based on decision engine output
 
-Secondary metrics:
+## Primary Metric
+
+- 30-day retention rate
+
+## Secondary Metrics
+
 - engagement
+- sessions
 - revenue
 - feature adoption
+
+## Guardrail Metrics
+
+- notification fatigue
+- user satisfaction
+- opt-out behavior
+
+---
+
+# Key Product Decisions
+
+## Why Use a Rule-Based Decision Layer?
+
+Benefits:
+
+- transparent
+- configurable
+- easier stakeholder review
+- supports rapid iteration
+
+Tradeoff:
+
+- requires ongoing policy refinement
+
+---
+
+## Why Not Use a More Complex Model?
+
+A more advanced model may improve predictive performance but reduce interpretability.
+
+For product systems, understanding why a decision is made is often as important as the prediction itself.
 
 ---
 
@@ -156,36 +248,45 @@ Secondary metrics:
 
 Current limitations:
 
-- Synthetic data
-- Simplified behavioral features
-- No real intervention outcomes
-- Model performance depends on simulation assumptions
+- synthetic dataset
+- simplified behavioral features
+- no real intervention outcomes
+- simulated retention behavior
 
 Future improvements:
 
-- Real product event data
-- More advanced models
-- Human feedback loops
-- Online evaluation systems
+- real product event streams
+- richer behavioral features
+- model monitoring
+- human feedback loops
+- uplift modeling
+- real-time experimentation
 
 ---
 
 # Repository Structure
-src/
-Data generation modules
 
-notebooks/
-Statistical analysis and modeling
+```
+decision-intelligence-platform/
 
-docs/
-System design documentation
-
-reports/
-Executive summaries
-
+├── README.md
+├── src/
+│   └── data_generation.py
+├── notebooks/
+│   └── retention_analysis.ipynb
+├── docs/
+│   ├── system_design.md
+│   ├── experiment_design.md
+│   └── architecture.dot
+├── images/
+│   └── architecture.png
+└── reports/
+```
 
 ---
 
 # Key Takeaway
 
-This project demonstrates how product teams can combine analytics, machine learning, and decision frameworks to build explainable systems that improve product outcomes.
+This project demonstrates how product teams can combine statistics, machine learning, and decision frameworks to build explainable systems that translate data into product actions.
+
+The focus is not only predicting outcomes, but designing trustworthy decision systems.
