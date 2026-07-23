@@ -1,306 +1,327 @@
-# Decision Intelligence Platform - System Design
+# Decision Intelligence Platform — System Design
 
-## Overview
+## 1. Overview
 
-The Decision Intelligence Platform is designed as a modular framework that transforms product questions into data-driven recommendations.
+The Decision Intelligence Platform is an explainable decision system that transforms user behavior data into product recommendations.
 
 The system combines:
 
-- data analysis
-- statistical reasoning
+- statistical analysis
 - predictive modeling
-- experimentation
-- business evaluation
+- business prioritization rules
+- explainable decision policies
 
-The goal is not to maximize model complexity, but to improve the quality and explainability of product decisions.
-
----
-
-# High-Level Architecture
-
-The platform follows this decision pipeline:
-
-
-Product Question
-
-    ↓
-
-Data Sources
-
-    ↓
-
-Data Validation Layer
-
-    ↓
-
-Analytics Layer
-
-    ↓
-
-Statistical Analysis Layer
-
-    ↓
-
-Modeling Layer
-
-    ↓
-
-Evaluation Layer
-
-    ↓
-
-Business Impact Layer
-
-    ↓
-
-Decision Recommendation
-
+The objective is not simply to predict outcomes, but to help product teams decide which users require attention and what actions should be considered.
 
 ---
 
-# System Components
+# 2. Problem Statement
 
-## 1. Data Layer
+Product teams often have access to behavioral data but lack systems that translate data into actionable decisions.
+
+Key questions:
+
+- Which users are likely to disengage?
+- Which behavioral signals indicate retention risk?
+- Which users should receive intervention?
+- How should teams prioritize limited product resources?
+
+The platform addresses this by combining prediction with a transparent decision layer.
+
+---
+
+# 3. Users of the System
+
+## Product Managers
+
+Use the system to:
+
+- identify user segments
+- understand behavioral drivers
+- prioritize interventions
+- design experiments
+
+## Growth Teams
+
+Use outputs to:
+
+- target retention campaigns
+- improve onboarding
+- evaluate engagement opportunities
+
+## Data Teams
+
+Use the platform to:
+
+- analyze predictive signals
+- evaluate model performance
+- improve decision logic
+
+---
+
+# 4. System Architecture
+             User Behavioral Data
+
+                     |
+                     v
+
+          Feature Engineering Layer
+
+                     |
+                     v
+
+          Statistical Analysis Layer
+
+                     |
+                     v
+
+         Retention Prediction Model
+
+                     |
+                     v
+
+         Probability Scoring Layer
+
+                     |
+                     v
+
+          Business Policy Engine
+
+                     |
+                     v
+
+          Product Recommendation Layer
+
+
+---
+
+# 5. Component Design
+
+## Data Generation Layer
 
 Purpose:
 
-Provide structured inputs for analysis.
+Create controlled datasets representing product behavior.
 
-Example data sources:
+Inputs:
 
 - user activity
-- product events
-- experiments
-- transactions
-- model outputs
-- business metrics
+- engagement
+- revenue behavior
+- demographic attributes
 
-Responsibilities:
+Output:
 
-- data ingestion
-- data organization
-- data quality checks
+Structured user dataset.
 
 ---
 
-# 2. Data Validation Layer
+## Statistical Analysis Layer
 
 Purpose:
 
-Ensure analytical conclusions are based on reliable information.
-
-Checks include:
-
-- missing values
-- inconsistent formats
-- duplicate records
-- unexpected values
-- data completeness
-
-Product principle:
-
-Poor data quality creates poor decisions.
-
----
-
-# 3. Analytics Layer
-
-Purpose:
-
-Understand what is happening before attempting prediction.
+Identify relationships between user behavior and retention.
 
 Methods:
 
 - descriptive statistics
-- distributions
-- segmentation
 - correlation analysis
-- trend analysis
-
-Key questions:
-
-- What happened?
-- Who was affected?
-- Where are patterns appearing?
-
----
-
-# 4. Statistical Reasoning Layer
-
-Purpose:
-
-Determine whether observed patterns represent meaningful differences.
-
-Methods:
-
-- probability
-- confidence intervals
 - hypothesis testing
-- statistical significance
-- effect size analysis
+- effect size measurement
 
-Key question:
+Output:
 
-Is this change likely real, or could it be random variation?
+Evidence-based behavioral insights.
 
 ---
 
-# 5. Modeling Layer
+## Prediction Layer
 
 Purpose:
 
-Support prediction and classification decisions.
+Estimate retention probability.
 
-Models include:
+Model:
 
-## Regression Models
+Logistic Regression
 
-Used for:
+Input features:
 
-- predicting continuous outcomes
-- estimating relationships between variables
+- sessions
+- engagement score
+- revenue
 
-Examples:
+Output:
 
-- revenue prediction
-- engagement forecasting
-
----
-
-## Classification Models
-
-Used for:
-
-- predicting categories or outcomes
-
-Examples:
-
-- churn prediction
-- risk classification
-- approval decisions
-
-Models:
-
-- logistic regression
-- decision trees
+Probability that a user remains active.
 
 ---
 
-# 6. Evaluation Layer
+## Decision Policy Layer
 
 Purpose:
 
-Measure whether a model or experiment is useful.
+Convert model predictions into actions.
 
-Evaluation depends on the business context.
+Example:
+Prediction
+|
+v
 
-Examples:
+Retention Probability
 
-## Product Experiments
+ |
+ v
 
-Metrics:
+Risk Classification
 
-- conversion rate
-- retention
-- engagement
-- statistical significance
+ |
+ v
 
----
+Business Priority
 
-## AI Systems
+ |
+ v
 
-Metrics:
+Recommended Action
 
-- precision
-- recall
-- false positives
-- false negatives
-- human evaluation scores
 
 ---
 
-## Risk Systems
+# 6. Decision Logic
 
-Metrics:
+The system intentionally separates prediction from decision-making.
 
-- detection rate
-- user impact
-- enforcement accuracy
+The model answers:
 
----
+> "What is likely to happen?"
 
-# 7. Business Impact Layer
+The policy layer answers:
 
-Purpose:
+> "What should we do?"
 
-Translate technical results into product decisions.
+Example:
 
-Questions:
+High risk + high revenue:
 
-- What is the expected impact?
-- What are the trade-offs?
-- What resources are required?
-- What risks exist?
+→ prioritize intervention
 
-Examples:
+Medium risk:
 
-- revenue impact
-- user experience impact
-- operational cost
-- safety impact
+→ engagement improvement opportunity
+
+Low risk:
+
+→ maintain current experience
 
 ---
 
-# 8. Decision Recommendation Layer
-
-Purpose:
-
-Convert analysis into an actionable product recommendation.
-
-Possible outputs:
-
-- launch feature
-- delay launch
-- run additional experiment
-- adjust policy
-- collect more data
-- prioritize engineering work
-
----
-
-# Design Principles
+# 7. Design Principles
 
 ## Explainability First
 
-Models and analysis should be understandable to product stakeholders.
+Decision logic should be understandable by product and business stakeholders.
 
-Complexity should only be introduced when it improves decision quality.
+## Human-in-the-Loop
 
----
+Predictions support decisions but do not automatically execute product changes.
 
-## Decision Before Model
+## Business Context Matters
 
-The system begins with a product question.
+Risk should be evaluated alongside business impact.
 
-The analytical method is selected based on the decision that needs to be made.
+## Experimentation Ready
 
----
-
-## Human Judgment Remains Essential
-
-The platform supports decision-making but does not replace product judgment.
-
-Context, strategy, and user impact remain critical inputs.
+Recommendations should eventually be validated through controlled experiments.
 
 ---
 
-# Future Extensions
+# 8. Tradeoffs
 
-Potential future modules:
+## Logistic Regression vs Complex Models
 
-- AI evaluation pipelines
-- human-in-the-loop review workflows
-- automated experiment analysis
-- recommendation systems
-- advanced forecasting
-- causal inference methods
+Chosen:
+
+Logistic Regression
+
+Benefits:
+
+- interpretable
+- explainable
+- easier stakeholder communication
+
+Tradeoff:
+
+- may miss complex nonlinear patterns
+
+---
+
+## Rules vs Fully Automated Decisions
+
+Chosen:
+
+Rule-based decision layer
+
+Benefits:
+
+- transparent
+- configurable
+- easier iteration
+
+Tradeoff:
+
+- requires ongoing policy refinement
+
+---
+
+# 9. Limitations
+
+Current limitations:
+
+- synthetic dataset
+- simplified user behavior
+- no real intervention outcomes
+- limited feature set
+
+Future improvements:
+
+- real product event streams
+- model monitoring
+- human feedback loops
+- experimentation platform integration
+
+---
+
+# 10. Future Architecture
+
+A production-scale system could include:
+
+
+Event Streams
+|
+v
+
+Feature Store
+
+  |
+  v
+
+ML Prediction Service
+
+  |
+  v
+
+Decision Engine
+
+  |
+  v
+
+Experimentation Platform
+
+  |
+  v
+
+Outcome Feedback Loop
+
+
+The feedback loop would allow the system to continuously learn whether decisions actually improve user outcomes.
