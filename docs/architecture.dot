@@ -1,0 +1,21 @@
+digraph DecisionIntelligencePlatform {
+
+    rankdir=TB;
+    node [shape=box, style=rounded];
+
+    A [label="User Behavioral Data\n(sessions, engagement, revenue)"];
+    B [label="Feature Analysis\n& Statistical Evaluation"];
+    C [label="Retention Prediction Model\n(Logistic Regression)"];
+    D [label="Probability Scoring\n(Retention Likelihood)"];
+    E [label="Business Policy Engine\n(Risk + Priority Rules)"];
+    F [label="Product Recommendation\n(Intervention Strategy)"];
+    G [label="Experiment Feedback Loop\n(A/B Testing & Outcomes)"];
+
+    A -> B;
+    B -> C;
+    C -> D;
+    D -> E;
+    E -> F;
+    F -> G;
+    G -> B;
+}
