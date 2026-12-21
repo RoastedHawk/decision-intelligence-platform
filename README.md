@@ -1,5 +1,6 @@
 # Decision Intelligence Platform
 [![CI](https://github.com/RoastedHawk/decision-intelligence-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/RoastedHawk/decision-intelligence-platform/actions/workflows/ci.yml) [![CodeQL](https://github.com/RoastedHawk/decision-intelligence-platform/actions/workflows/codeql.yml/badge.svg)](https://github.com/RoastedHawk/decision-intelligence-platform/actions/workflows/codeql.yml)
+![coverage](docs/coverage.svg)
 
 ## Executive Summary
 
@@ -67,6 +68,19 @@ Recommended Product Action
         v
 Experiment Feedback Loop
 ```
+
+---
+
+## How CI & Badges Work
+
+- CI runs tests with coverage and uploads `coverage.xml`.
+- A dedicated job generates and commits `docs/coverage.svg`, keeping the README badge accurate.
+- CodeQL runs on pushes/PRs; enable Code Scanning to view alerts under Security.
+
+## Security & Scanning
+
+- CodeQL (SAST) configured; Dependabot monitors Actions and pip.
+- No secrets; sample data only.
 
 ---
 
