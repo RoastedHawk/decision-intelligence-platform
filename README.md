@@ -1,4 +1,5 @@
 # Decision Intelligence Platform
+[![CI](https://github.com/RoastedHawk/decision-intelligence-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/RoastedHawk/decision-intelligence-platform/actions/workflows/ci.yml) [![CodeQL](https://github.com/RoastedHawk/decision-intelligence-platform/actions/workflows/codeql.yml/badge.svg)](https://github.com/RoastedHawk/decision-intelligence-platform/actions/workflows/codeql.yml)
 
 ## Executive Summary
 
@@ -290,3 +291,20 @@ decision-intelligence-platform/
 This project demonstrates how product teams can combine statistics, machine learning, and decision frameworks to build explainable systems that translate data into product actions.
 
 The focus is not only predicting outcomes, but designing trustworthy decision systems.
+
+## What’s New
+
+- 2026-12-21 — Added badges and architecture diagram; clarified demo plan.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A[Behavioral Events] --> B[Feature Engine]
+  B --> C[Retention Model]
+  C --> D[Decision Rules]
+  D --> E{Intervention}
+  E -->|Notify| F[CRM]
+  E -->|In-app| G[Guide]
+  E -->|Hold| H[No Action]
+```
