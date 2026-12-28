@@ -2,6 +2,18 @@
 [![CI](https://github.com/RoastedHawk/decision-intelligence-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/RoastedHawk/decision-intelligence-platform/actions/workflows/ci.yml) [![CodeQL](https://github.com/RoastedHawk/decision-intelligence-platform/actions/workflows/codeql.yml/badge.svg)](https://github.com/RoastedHawk/decision-intelligence-platform/actions/workflows/codeql.yml)
 ![coverage](docs/coverage.svg)
 
+## At a Glance
+- Purpose: explainable pipeline from user behavior to product actions.
+- What you get: architecture, analysis → model → policy, CI, coverage badge.
+- Status: CI green; coverage auto‑updated; CodeQL configured.
+
+## Quickstart
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt  # if present; tests are zero‑dep
+pytest -q
+```
+
 ## Executive Summary
 
 The Decision Intelligence Platform is an explainable analytics and machine learning system designed to transform user behavior data into actionable product decisions.
