@@ -1,3 +1,8 @@
+[![CI](https://github.com/RoastedHawk/decision-intelligence-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RoastedHawk/decision-intelligence-platform/actions/workflows/ci.yml)
+[![Coverage](https://raw.githubusercontent.com/RoastedHawk/decision-intelligence-platform/main/docs/coverage.svg)](./docs/coverage.svg)
+[![CodeQL](https://github.com/RoastedHawk/decision-intelligence-platform/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/RoastedHawk/decision-intelligence-platform/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+
 # Decision Intelligence Platform
 [![CI](https://github.com/RoastedHawk/decision-intelligence-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/RoastedHawk/decision-intelligence-platform/actions/workflows/ci.yml) [![CodeQL](https://github.com/RoastedHawk/decision-intelligence-platform/actions/workflows/codeql.yml/badge.svg)](https://github.com/RoastedHawk/decision-intelligence-platform/actions/workflows/codeql.yml)
 ![coverage](docs/coverage.svg)
