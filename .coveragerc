@@ -2,19 +2,18 @@
 branch = true
 source = src
 omit =
-src/main.py
-src//init.py
+src/__main__.py
+src/*/__init__.py
 src/cli.py
-src//cli.py
+src/*/cli.py
 src/version.py
 setup.py
-
 [report]
 show_missing = true
 precision = 1
 exclude_lines =
 pragma: no cover
-if name == "main":
-def repr
-def str
+if __name__ == "__main__":
+def __repr__
+def __str__
 raise NotImplementedError
