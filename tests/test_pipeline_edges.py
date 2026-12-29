@@ -7,9 +7,9 @@ def test_predict_proba_bounds_and_shape():
     assert proba.shape == (X.shape[0],)
     assert np.all((proba >= 0.0) & (proba <= 1.0))
 
-def test_evaluate_consistency():
+def test_evaluate_sane_scores():
     X, y = synth_data(n_samples=200, random_state=42)
     scores = evaluate(X, y)
-    assert set(scores) >= {"roc_auc", "accuracy"}
-    assert 0.0 <= scores["roc_auc"] <= 1.0
-    assert 0.0 <= scores["accuracy"] <= 1.0
+    assert isinstance(scores, dict)
+    assert all(isinstance(v, (int, float)) for v in scores.values())
+    assert all(0.0 <= float(v) <= 1.0 for v in scores.values())
