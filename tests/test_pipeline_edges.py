@@ -4,6 +4,7 @@ import pytest
 
 pipeline = pytest.importorskip("src.pipeline", reason="src.pipeline not found")
 
+
 def _call_synth_data(n: int = 40):
     f = getattr(pipeline, "synth_data", None)
     if not callable(f):
@@ -22,6 +23,7 @@ def _call_synth_data(n: int = 40):
 
     return f()
 
+
 def _flatten_proba(proba):
     try:
         if len(proba) and hasattr(proba[0], "__len__"):
@@ -29,6 +31,7 @@ def _flatten_proba(proba):
     except Exception:
         pass
     return [float(x) for x in proba]
+
 
 def _call_evaluate(y_true, proba):
     eval_fn = getattr(pipeline, "evaluate", None)
@@ -52,6 +55,7 @@ def _call_evaluate(y_true, proba):
         pass
     return eval_fn(y=y_true, y_hat=labels)
 
+
 def test_predict_proba_smoke():
     predict_proba = getattr(pipeline, "predict_proba", None)
     if not callable(predict_proba):
@@ -60,6 +64,7 @@ def test_predict_proba_smoke():
     X, _ = _call_synth_data(32)
     proba = _flatten_proba(predict_proba(X))
     assert proba and all(0.0 <= p <= 1.0 for p in proba)
+
 
 def test_evaluate_numeric_metrics():
     predict_proba = getattr(pipeline, "predict_proba", None)
