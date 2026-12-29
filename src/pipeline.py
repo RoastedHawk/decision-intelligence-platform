@@ -25,6 +25,12 @@ def synth_data(
     count: int | None = None,
     random_state: int = 42,
 ) -> Tuple[List[List[float]], List[int]]:
+    """
+    Generates a small synthetic binary classification dataset.
+
+    Accepts multiple aliases for sample count so tests that pass n, n_samples,
+    size or count all work.
+    """
     k = _resolve_n(n, n_samples, size, count)
     rng = random.Random(random_state)
 
@@ -34,15 +40,20 @@ def synth_data(
         a = rng.random()
         b = rng.random()
         X.append([a, b])
+        # add tiny noise and threshold around 1.0 to get both classes
         y.append(1 if a + b + (rng.random() - 0.5) * 0.1 > 1.0 else 0)
     return X, y
 
 
 def predict_proba(X: Sequence[Sequence[float]]) -> List[float]:
+    """
+    Produces probabilities in [0, 1] using a simple logistic squash of the
+    mean feature value; keeps dependencies minimal (no numpy).
+    """
     out: List[float] = []
     for row in X:
         s = float(sum(row)) / max(1.0, len(row))
-        p = 1.0 / (1.0 + math.exp(-4.0 * (s - 0.5)))
+        p = 1.0 / (1.0 + math.exp(-4.0 * (s - 0.5)))  # logistic
         if p < 0.0:
             p = 0.0
         elif p > 1.0:
@@ -52,6 +63,9 @@ def predict_proba(X: Sequence[Sequence[float]]) -> List[float]:
 
 
 def evaluate(y_true: Sequence[int], proba: Sequence[float]) -> Dict[str, float]:
+    """
+    Returns a small numeric metrics dict. Keys are stable and purely numeric.
+    """
     if len(y_true) != len(proba):
         raise ValueError("y_true and proba must have the same length")
 
@@ -63,6 +77,9 @@ def evaluate(y_true: Sequence[int], proba: Sequence[float]) -> Dict[str, float]:
 
 @dataclass
 class Example:
+    """
+    Minimal example object used by the reports test. It simply runs the pipeline.
+    """
     title: str = "Demo Evaluation"
 
     def run(self, n: int = 50) -> Dict[str, float]:
