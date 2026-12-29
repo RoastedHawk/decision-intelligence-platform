@@ -1,12 +1,14 @@
 # tests/test_pipeline_reports.py
 import pytest
 
-pipeline = pytest.importorskip("src.pipeline", reason="src.pipeline not found")
-Example = getattr(pipeline, "Example", None)
+example_mod = pytest.importorskip("src.pipeline", reason="pipeline module missing")
+Example = getattr(example_mod, "Example", None)
 
-
-@pytest.mark.skipif(Example is None, reason="pipeline.Example not provided")
-def test_example_instantiation_and_repr():
-    obj = Example()
-    s, r = str(obj), repr(obj)
-    assert isinstance(s, str) and isinstance(r, str)
+@pytest.mark.skipif(Example is None, reason="Example not in pipeline")
+def test_example_runs_and_returns_metrics():
+    ex = Example(title="Smoke")
+    metrics = ex.run(n=20)
+    assert isinstance(metrics, dict)
+    # keys are stable and numeric
+    assert set(metrics.keys()) == {"accuracy", "brier", "n"}
+    assert all(isinstance(v, (int, float)) for v in metrics.values())
