@@ -2,9 +2,7 @@
 branch = true
 source = src
 omit =
-    src/main.py
     src/__init__.py
-    src/cli.py
     src/version.py
     setup.py
 
