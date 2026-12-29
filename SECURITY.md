@@ -1,4 +1,3 @@
 # Security Policy
-
-- Report vulnerabilities via GitHub Issues or email.
-- No secrets are stored in this repo. CI enforces read‑only tokens, and a secret scan runs in CI.
+Report vulnerabilities privately via GitHub Security Advisories or the email in profile.
+We acknowledge within 2 business days and provide a fix ETA.
