@@ -1,107 +1,98 @@
 name: CI
-
 on:
   push:
-    branches: [ main ]
+    branches: [ "main" ]
   pull_request:
-    branches: [ main ]
+    branches: [ "main" ]
+  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
+  actions: read
 
 jobs:
   tests:
+    name: tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ env.pythonLocation }}-${{ hashFiles('**/requirements*.txt') }}
+          restore-keys: ${{ runner.os }}-pip-
+
       - name: Install dev tools
         run: |
-          python -m pip install --upgrade pip setuptools wheel
+          python -m pip install -U pip
           pip install pytest pytest-cov ruff black mypy
+
+      - name: Install project dependencies
+        run: |
+          if [ -f requirements-dev.txt ]; then pip install -r requirements-dev.txt; fi
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Prepare coverage folder
+        run: mkdir -p coverage
+
       - name: Lint (ruff)
-        continue-on-error: true
-        run: ruff check src tests
+        run: ruff check .
+
       - name: Format check (black)
-        continue-on-error: true
-        run: black --check src tests
+        run: black --check .
+
       - name: Type check (mypy)
-        continue-on-error: true
         run: mypy src
+
       - name: Test + coverage
         env:
-          PYTHONPATH: ${{ github.workspace }}/src
-        run: |
-          pytest -q --cov=src --cov-report=xml:coverage/coverage.xml --cov-report=term-missing
+          PYTHONPATH: src
+        run: pytest -q --cov=src --cov-report=xml:coverage/coverage.xml --cov-report=term-missing
+
       - name: Upload coverage xml
-        if: always()
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: coverage-xml
           path: coverage/coverage.xml
 
-  report:
-    needs: tests
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Generate HTML report
-        env:
-          PYTHONPATH: ${{ github.workspace }}/src
-        run: python -m src.pipeline
-      - name: Upload report artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: report
-          path: reports/report.html
-
   coverage-badge:
-    if: always()
+    name: coverage-badge
     needs: tests
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Download coverage xml (from tests)
-        continue-on-error: true
+
+      - name: Download coverage xml
         uses: actions/download-artifact@v4
         with:
           name: coverage-xml
           path: coverage
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Generate coverage if missing
-        env:
-          PYTHONPATH: ${{ github.workspace }}/src
-        run: |
-          if [ ! -f coverage/coverage.xml ]; then
-            python -m pip install --upgrade pip
-            pip install pytest pytest-cov
-            pytest -q --cov=src --cov-report=xml:coverage/coverage.xml || true
-          fi
+
+      - name: Ensure docs folder
+        run: mkdir -p docs
+
       - name: Generate coverage badge
-        run: |
-          mkdir -p docs
-          if [ -f coverage/coverage.xml ]; then
-            python -m pip install --quiet coverage-badge setuptools
-            coverage-badge -o docs/coverage.svg -f coverage/coverage.xml || true
-          else
-            printf '%s' '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="20" role="img" aria-label="coverage: unknown"><title>coverage: unknown</title><linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/><stop offset="1" stop-opacity=".1"/></linearGradient><mask id="a"><rect width="120" height="20" rx="3" fill="#fff"/></mask><g mask="url(#a)"><rect width="60" height="20" fill="#555"/><rect x="60" width="60" height="20" fill="#9f9f9f"/><rect width="120" height="20" fill="url(#s)"/></g><g fill="#fff" text-anchor="middle" font-family="DejaVu Sans,Verdana,Geneva,sans-serif" font-size="11"><text x="30" y="15" fill="#010101" fill-opacity=".3">coverage</text><text x="30" y="14">coverage</text><text x="90" y="15" fill="#010101" fill-opacity=".3">unknown</text><text x="90" y="14">unknown</text></g></svg>' > docs/coverage.svg
-          fi
-      - name: Commit coverage badge
-        uses: EndBug/add-and-commit@v9
-        continue-on-error: true
+        uses: tj-actions/coverage-badge@v2
         with:
-          add: 'docs/coverage.svg'
-          message: 'docs: update coverage badge [skip ci]'
+          filename: coverage/coverage.xml
+          output: docs/coverage.svg
+
+      - name: Create coverage badge PR
+        uses: peter-evans/create-pull-request@v6
+        with:
+          title: "ci: update coverage badge"
+          branch: ci/update-coverage-badge
+          base: main
+          commit-message: "ci: update coverage badge"
+          labels: "ci,documentation"
