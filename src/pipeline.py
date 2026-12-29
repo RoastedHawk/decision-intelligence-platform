@@ -105,4 +105,17 @@ def evaluate(
     return {"n": n, "accuracy": accuracy, "nll": nll}
 
 
-__all__ = ["synth_data", "predict_proba", "evaluate"]
+class Example:
+    """Minimal placeholder used by tests; provides stable repr/str."""
+
+    def __init__(self, value: str = "demo"):
+        self.value = value
+
+    def __repr__(self) -> str:
+        return f"Example(value={self.value!r})"
+
+    def __str__(self) -> str:
+        return f"Example[{self.value}]"
+
+
+__all__ = ["synth_data", "predict_proba", "evaluate", "Example"]
