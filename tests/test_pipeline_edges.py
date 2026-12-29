@@ -1,5 +1,4 @@
 # tests/test_pipeline_edges.py
-from importlib import import_module
 import math
 import pytest
 
@@ -9,19 +8,19 @@ def _call_synth_data(n: int = 40):
     f = getattr(pipeline, "synth_data", None)
     if not callable(f):
         pytest.skip("pipeline.synth_data is missing")
+
+    for kw in ("n_samples", "n", "size"):
+        try:
+            return f(**{kw: n})
+        except TypeError:
+            pass
+
     try:
-        return f(n_samples=n)
+        return f(n)
     except TypeError:
         pass
-    try:
-        return f(n=n)
-    except TypeError:
-        pass
-    try:
-        return f(size=n)
-    except TypeError:
-        pass
-    return f(n)
+
+    return f()
 
 def _flatten_proba(proba):
     try:
@@ -36,27 +35,29 @@ def _call_evaluate(y_true, proba):
     if not callable(eval_fn):
         pytest.skip("pipeline.evaluate is missing")
 
-    # Try common calling conventions with graceful fallbacks
     probs = _flatten_proba(proba)
     labels = [1 if p >= 0.5 else 0 for p in probs]
 
-    # (y_true, y_proba)
+    # Try (y_true, y_proba)
     try:
         return eval_fn(y_true, probs)
     except TypeError:
         pass
-    # (y_true=..., y_proba=...)
+    # Try named probabilities
     try:
         return eval_fn(y_true=y_true, y_proba=probs)
     except TypeError:
         pass
-    # (y_true=..., y_pred=...)
+    # Try predicted labels
     try:
         return eval_fn(y_true=y_true, y_pred=labels)
     except TypeError:
         pass
-    # (y=..., y_hat=...) or other variants
-    return eval_fn(y=y_true, y_hat=labels)
+    # Generic fallbacks
+    try:
+        return eval_fn(y=y_true, y_hat=labels)
+    except TypeError:
+        return eval_fn(y_true=y_true, y_hat=labels)
 
 def test_predict_proba_smoke():
     predict_proba = getattr(pipeline, "predict_proba", None)
@@ -77,5 +78,4 @@ def test_evaluate_numeric_metrics():
     metrics = _call_evaluate(y, proba)
     assert isinstance(metrics, dict) and metrics, "evaluate should return a non-empty dict"
     for v in metrics.values():
-        # Accept ints/floats that are finite; avoid strict thresholds to keep this robust
         assert isinstance(v, (int, float)) and math.isfinite(float(v))
