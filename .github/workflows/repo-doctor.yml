@@ -1,7 +1,5 @@
 name: Repo Doctor
-
-on:
-  workflow_dispatch:
+on: [workflow_dispatch]
 
 permissions:
   contents: write
@@ -231,13 +229,6 @@ INI
           pytest -q --cov=src --cov-report=xml:coverage/coverage.xml --cov-report=term-missing
 
       - name: Generate coverage badge
-        if: success()
-        run: |
-          mkdir -p docs
-          pip install tj-actions-coverage-badge==2.7.2 || true
-        shell: bash
-
-      - name: Coverage badge action
         if: success()
         uses: tj-actions/coverage-badge@v2
         with:
