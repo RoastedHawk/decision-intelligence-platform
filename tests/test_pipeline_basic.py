@@ -1,47 +1,28 @@
-# tests/test_pipeline_basic.py
-import pytest
-
-pipeline = pytest.importorskip("src.pipeline", reason="src.pipeline not found")
-
-
-def _call_synth_data(n: int = 50):
-    f = getattr(pipeline, "synth_data", None)
-    if not callable(f):
-        pytest.skip("pipeline.synth_data is missing")
-
-    for kw in ("n_samples", "n", "size"):
-        try:
-            return f(**{kw: n})
-        except TypeError:
-            pass
-
-    try:
-        return f(n)
-    except TypeError:
-        pass
-
-    return f()
-
-
-def _flatten_proba(proba):
-    try:
-        if len(proba) and hasattr(proba[0], "__len__"):
-            return [float(row[-1]) for row in proba]
-    except Exception:
-        pass
-    return [float(x) for x in proba]
+from src.pipeline import synth_data, predict_proba, evaluate
 
 
 def test_synth_data_shapes():
-    X, y = _call_synth_data(60)
-    assert len(X) == len(y) and len(X) > 0
+    X1, y1 = synth_data(n=10, random_state=0)
+    X2, y2 = synth_data(n_samples=8, random_state=0)
+    X3, y3 = synth_data(size=6, random_state=0)
+    X4, y4 = synth_data(count=4, random_state=0)
+
+    def ok(X, y):
+        return isinstance(X, list) and isinstance(y, list) and len(X) == len(y) and len(X) > 0
+
+    assert all(ok(*pair) for pair in [(X1, y1), (X2, y2), (X3, y3), (X4, y4)])
 
 
 def test_predict_proba_bounds():
-    predict_proba = getattr(pipeline, "predict_proba", None)
-    if not callable(predict_proba):
-        pytest.skip("pipeline.predict_proba is missing")
+    X, _ = synth_data(n=12, random_state=1)
+    proba = predict_proba(X)
+    assert len(proba) == len(X)
+    assert all(0.0 <= p <= 1.0 for p in proba)
 
-    X, _ = _call_synth_data(40)
-    proba = _flatten_proba(predict_proba(X))
-    assert all(0.0 <= p <= 1.0 for p in proba), "probabilities must be in [0, 1]"
+
+def test_evaluate_returns_numeric_dict():
+    X, y = synth_data(n=20, random_state=2)
+    proba = predict_proba(X)
+    metrics = evaluate(y, proba)
+    assert set(metrics.keys()) == {"accuracy", "brier", "n"}
+    assert all(isinstance(v, (int, float)) for v in metrics.values())
