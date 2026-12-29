@@ -17,7 +17,7 @@ def _flatten_proba(
 ) -> List[float]:
     """
     Accept either 1-D [p, ...] or 2-D [[p0, p1], ...] probabilities.
-    Returns 1-D list of positive-class probabilities.
+    Returns a 1-D list of positive-class probabilities.
     """
     if not proba:
         return []
