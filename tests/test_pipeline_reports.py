@@ -6,6 +6,6 @@ Example = getattr(pipeline, "Example", None)
 
 @pytest.mark.skipif(Example is None, reason="pipeline.Example not provided")
 def test_example_instantiation_and_repr():
-    obj = Example()  # adapt args here if your Example needs them
+    obj = Example()  # adapt args if your Example requires them
     s, r = str(obj), repr(obj)
     assert isinstance(s, str) and isinstance(r, str)
