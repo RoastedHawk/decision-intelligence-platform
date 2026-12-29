@@ -3,6 +3,7 @@ import pytest
 
 pipeline = pytest.importorskip("src.pipeline", reason="src.pipeline not found")
 
+
 def _call_synth_data(n: int = 50):
     f = getattr(pipeline, "synth_data", None)
     if not callable(f):
@@ -21,6 +22,7 @@ def _call_synth_data(n: int = 50):
 
     return f()
 
+
 def _flatten_proba(proba):
     try:
         if len(proba) and hasattr(proba[0], "__len__"):
@@ -29,9 +31,11 @@ def _flatten_proba(proba):
         pass
     return [float(x) for x in proba]
 
+
 def test_synth_data_shapes():
     X, y = _call_synth_data(60)
     assert len(X) == len(y) and len(X) > 0
+
 
 def test_predict_proba_bounds():
     predict_proba = getattr(pipeline, "predict_proba", None)
@@ -40,4 +44,4 @@ def test_predict_proba_bounds():
 
     X, _ = _call_synth_data(40)
     proba = _flatten_proba(predict_proba(X))
-    assert all(0.0 <= p <= 1.0 for p in proba)
+    assert all(0.0 <= p <= 1.0 for p in proba), "probabilities must be in [0, 1]"
