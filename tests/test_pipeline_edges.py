@@ -38,26 +38,19 @@ def _call_evaluate(y_true, proba):
     probs = _flatten_proba(proba)
     labels = [1 if p >= 0.5 else 0 for p in probs]
 
-    # Try (y_true, y_proba)
     try:
         return eval_fn(y_true, probs)
     except TypeError:
         pass
-    # Try named probabilities
     try:
         return eval_fn(y_true=y_true, y_proba=probs)
     except TypeError:
         pass
-    # Try predicted labels
     try:
         return eval_fn(y_true=y_true, y_pred=labels)
     except TypeError:
         pass
-    # Generic fallbacks
-    try:
-        return eval_fn(y=y_true, y_hat=labels)
-    except TypeError:
-        return eval_fn(y_true=y_true, y_hat=labels)
+    return eval_fn(y=y_true, y_hat=labels)
 
 def test_predict_proba_smoke():
     predict_proba = getattr(pipeline, "predict_proba", None)
@@ -76,6 +69,6 @@ def test_evaluate_numeric_metrics():
     X, y = _call_synth_data(48)
     proba = predict_proba(X)
     metrics = _call_evaluate(y, proba)
-    assert isinstance(metrics, dict) and metrics, "evaluate should return a non-empty dict"
+    assert isinstance(metrics, dict) and metrics
     for v in metrics.values():
         assert isinstance(v, (int, float)) and math.isfinite(float(v))
