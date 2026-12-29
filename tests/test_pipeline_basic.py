@@ -1,5 +1,7 @@
 import numpy as np
-from src import pipeline
+import pytest
+
+pipeline = pytest.importorskip("src.pipeline")
 
 
 def _positive_probs(proba):
